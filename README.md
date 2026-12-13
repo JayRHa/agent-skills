@@ -25,7 +25,7 @@ A collection of Agent Skills with instructions, scripts, references and examples
 Plug-and-play `SKILL.md` packages — instructions, references, scripts, and examples — that teach AI agents to do real work, from code review to career coaching.
 
 
-`74 Skills` · `10 Categories` · `460 Files` · `Open Standard` · `Community Maintained`
+`75 Skills` · `10 Categories` · `461 Files` · `Open Standard` · `Community Maintained`
 
 
 This repository is a growing library of [Agent Skills](https://agentskills.io). Each skill is a self-contained folder with a `SKILL.md` (instructions + when to use it) plus supporting **references, runnable scripts, examples, and templates**. Compatible agents — Claude Code, the Claude apps, Codex, Gemini CLI, Cursor and more — automatically discover a skill from its description and load the full body only when it's relevant, so skills are cheap until used.
@@ -36,9 +36,9 @@ This repository is a growing library of [Agent Skills](https://agentskills.io). 
 
 Try a small, read-only exercise using the [sample Intune change](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/change.example.json).
 
-1. Ask [project-planner](project-planner/) to propose pilot groups, success criteria and rollback steps. Keep any missing device counts marked unknown.
-2. Ask [prompt-engineer](prompt-engineer/) to turn the review into a reusable checklist. Require a reference to a field from the sample for each claim.
-3. Compare the output against the input. Reject invented pilot results. No tenant connection is needed.
+1. Give [intune-change-review](intune-change-review/SKILL.md) the [before](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/before.json) and [after](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/after.json) snapshots. Ask “Who receives the update after this change?”
+2. Check that the review spots the move beyond a 50-device pilot, names the new exclusion and leaves the actual device count unknown.
+3. Compare the [worked example](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/review.example.md). Use [project-planner](project-planner/) to plan the missing checks. No tenant connection is needed.
 
 The generated catalog counts top-level skill folders. The nested `skills/xquik-social-data` directory is outside this catalog and its installation examples. Run `python scripts/gen_readme.py` after changing the collection.
 
@@ -95,10 +95,11 @@ flowchart LR
 | [`performance-profiler`](./performance-profiler) | Systematically finds and fixes performance bottlenecks by measuring first, profiling hot paths, reducing algorithmic and I/O cost, and verifying gains with before/after benchmarks. |
 | [`error-handling-patterns`](./error-handling-patterns) | Designs robust, production-grade error handling — choosing between result types and exceptions, implementing retries with exponential backoff and jitter, applying timeouts and deadlines, adding circuit breakers, and building graceful degradation and fallbacks. |
 
-### DevOps & Cloud (10)
+### DevOps & Cloud (11)
 
 | Skill | What it does |
 | --- | --- |
+| [`intune-change-review`](./intune-change-review) | Compare two Microsoft Intune policy snapshots with a change request and flag unexpected assignment changes. |
 | [`github-actions-builder`](./github-actions-builder) | Builds reliable, fast, and secure GitHub Actions CI/CD workflows with dependency caching, build matrices, scoped secrets, concurrency control, and reusable/composite workflows. |
 | [`terraform-module-author`](./terraform-module-author) | Authors reusable, production-grade Terraform modules with clean typed variables, well-documented outputs, version pinning, state hygiene, and built-in validation. |
 | [`kubernetes-manifest-author`](./kubernetes-manifest-author) | Authors production-grade Kubernetes manifests — Deployments, Services, Ingress, probes, resource requests/limits, security contexts, and ConfigMaps/Secrets wiring — following hardening and reliability best practices. |
