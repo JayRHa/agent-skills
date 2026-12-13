@@ -64,7 +64,14 @@ def has_sequence(pw: str, run: int = 4) -> bool:
 
 def hibp_breach_count(pw: str, timeout: float = 6.0) -> int:
     """Return how many times pw appears in HIBP via k-anonymity. -1 if unavailable."""
-    sha1 = hashlib.sha1(pw.encode("utf-8")).hexdigest().upper()
+    # HIBP range protocol requires this digest solely as a lookup key.
+    # No password verifier is stored. Only the five-character prefix leaves
+    # this process. See https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange
+    try:
+        sha1 = hashlib.sha1(pw.encode("utf-8")).hexdigest().upper()
+    except ValueError:
+        # Respect environments that prohibit SHA-1.
+        return -1
     prefix, suffix = sha1[:5], sha1[5:]
     req = urllib.request.Request(
         HIBP_RANGE_URL + prefix,
