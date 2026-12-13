@@ -18,12 +18,11 @@
 
 ## Overview
 
-A collection of Agent Skills with instructions, scripts, references and examples for coding agents.
+Pick a task, inspect its `SKILL.md` and try a worked example. The local collection covers engineering, cloud, data, writing and planning.
 
+**Using Copilot?** Try the [Microsoft 365 agent skill](https://github.com/JayRHa/m365-agent-toolkit/blob/main/skills/microsoft-365-agent/SKILL.md) with a [fictional workday](https://github.com/JayRHa/m365-agent-toolkit/blob/main/examples/workday.md). The separate [toolkit](https://github.com/JayRHa/m365-agent-toolkit) includes 15 skills and packages for Cowork, Microsoft 365 and GitHub Copilot CLI.
 
-
-Plug-and-play `SKILL.md` packages — instructions, references, scripts, and examples — that teach AI agents to do real work, from code review to career coaching.
-
+[Explore the Copilot Catalog](https://jayrha.github.io/copilot-catalog/) · [Compare a draft in Prompt Optimizer for Chrome and Edge](https://jayrha.github.io/copilot-prompt-optimizer/)
 
 `75 Skills` · `10 Categories` · `461 Files` · `Open Standard` · `Community Maintained`
 
