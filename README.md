@@ -34,6 +34,14 @@ This repository is a growing library of [Agent Skills](https://agentskills.io). 
 
 ## Quickstart
 
+Try a small, read-only exercise using the [sample Intune change](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/change.example.json).
+
+1. Ask [project-planner](project-planner/) to propose pilot groups, success criteria and rollback steps. Keep any missing device counts marked unknown.
+2. Ask [prompt-engineer](prompt-engineer/) to turn the review into a reusable checklist. Require a reference to a field from the sample for each claim.
+3. Compare the output against the input. Reject invented pilot results. No tenant connection is needed.
+
+The generated catalog counts top-level skill folders. The nested `skills/xquik-social-data` directory is outside this catalog and its installation examples. Run `python scripts/gen_readme.py` after changing the collection.
+
 ### Install a skill into Claude Code
 ```bash
 git clone https://github.com/JayRHa/agent-skills.git
